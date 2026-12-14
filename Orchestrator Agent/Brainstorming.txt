@@ -1,0 +1,6 @@
+User Request -> Orchestrator agent(llm)
+The orchestrator will then decide which agent to call 
+Orchestrator:- Research Orchestrator
+Search agent
+Summarizer agent
+Output will then merged by the orchestrator
