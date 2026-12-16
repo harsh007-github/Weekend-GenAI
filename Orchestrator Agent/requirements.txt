@@ -1,0 +1,6 @@
+pydantic
+langchain_core
+langchain 
+langchain-nvidia-ai-endpoints 
+python-dotenv
+streamlit

@@ -4,3 +4,47 @@ Orchestrator:- Research Orchestrator
 Search agent
 Summarizer agent
 Output will then merged by the orchestrator
+
+CLI Now Streamlit later deployment even later
+
+Langchain Fundamentals:-
+
+    1. langchain_core:- runnable interfaces(invoke, batch(process input in given batch sizes),
+       stream(get tokens as they arrive)). Almost every single langchain component implements the runnable
+       interface, the advantage b/w normal python funcs and runnables is that runnable can be chained
+       and stream(), batch() can be used with them. The advantage of chaining is that 
+       it handles stream() and batch() implicitly and not having the programmer require to write 
+       this logic for nested functions.
+    2. langchain_core.prompts:- SystemMessage(), HumanMessage(), AIMessage()
+    3. response.content() to get text form of the ai response
+    4. .with_structured_output() to get strucutured formatted text Output
+    5. Tools are python functions exposed to an LLM so it can read external data or 
+       trigger side effects.
+    6. model.bind_tools(tool) binds a model with a tool and the rest of the stuff is done by llm
+       from identifying which tool to call and what input to send it.
+    7. An agent is a stateful execution loop around an LLM with tools, 
+        where the model controls its own flow.
+        
+        The loop: model → if tool_calls are present, 
+        execute them → append ToolMessage results → 
+        feed back to the model → repeat.
+
+        Termination: the loop ends when the model returns an AIMessage with no tool_calls; 
+        that final message is the answer.
+
+        Beyond LLM + tools: the agent also carries state (message history), 
+        a system prompt, and supporting infrastructure — a checkpointer (short-term memory per thread),
+         a store (long-term memory across threads), 
+         and middleware (hooks for summarizing, human approval, dynamic prompts).
+
+
+Issues Faced:-
+1. LLM is intialized at one place how do we make it sharable across agents since every agent is 
+in our case is sharing the same llm model. One way is by injecting it as a parameter, second is by
+initializing a different instance of the llm each with each agent.
+The solution to this was to create a separate file which contains the model and then that file is shared 
+among each agent.
+Merit:- No duplicacy of code since model boilerplate is written once, works fine even when the
+number of agents scale.
+lru_chache decorator is used with getllm is due to the fact that each agent will call the getllm() with the same parameter and all will share
+the same instance of the model rather then creating diff ones
